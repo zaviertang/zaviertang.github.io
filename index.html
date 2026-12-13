@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your ADs Here!!!</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      position: fixed;
+      inset: 0;
+      background: #1a7380;
+      overscroll-behavior: none;
+    }
+    #frame {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: #1a7380;
+    }
+    #sheet {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      transform-origin: center center;
+    }
+    .row {
+      flex: 1 1 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .row span {
+      flex: 0 0 auto;
+      font-family: Impact, "Arial Black", Haettenschweiler, "Helvetica Neue", sans-serif;
+      font-weight: 900;
+      line-height: 0.82;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .teal { background: #1a7380; }
+    .teal span { color: #ef7a1a; }
+    .cream { background: #f4e6c8; }
+    .cream span { color: #1a4e58; }
+    .sage { background: #c5c78a; }
+    .sage span { color: #d64545; }
+    .forest { background: #1b6b3e; }
+    .forest span { color: #f0d35a; }
+    .slate { background: #7f9c98; }
+    .slate span { color: #f3e6c4; }
+    .ink { background: #1c1c1c; }
+    .ink span { color: #e8872a; }
+    #probe {
+      position: fixed;
+      left: 0;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
+      white-space: nowrap;
+      font-family: Impact, "Arial Black", Haettenschweiler, "Helvetica Neue", sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="frame">
+    <div id="sheet"></div>
+  </div>
+  <span id="probe">Your ADs Here!!!</span>
+  <script>
+    const PHRASE = "Your ADs Here!!!";
+    const tones = ["teal", "cream", "sage", "forest", "slate", "ink"];
+    const sheet = document.getElementById("sheet");
+    const probe = document.getElementById("probe");
+
+    function layout() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const narrow = vw < 700;
+      const cols = narrow ? 1 : vw < 1500 ? 2 : 3;
+      const scale = narrow ? 1.05 : 1.16;
+      const fit = narrow ? 0.78 : 0.98;
+      probe.style.fontSize = "100px";
+      const widthAt100 = probe.getBoundingClientRect().width;
+      const fontSize = ((vw / scale) / cols) / widthAt100 * 100 * fit;
+      const gap = fontSize * 0.2;
+      const rowH = fontSize * 1.08;
+      const rows = Math.ceil((vh / scale) / rowH) + 2;
+      const phraseW = widthAt100 / 100 * fontSize + gap;
+      const count = Math.ceil((vw * scale) / phraseW) + 3;
+      const frag = document.createDocumentFragment();
+
+      sheet.style.transform = "scale(" + scale + ") rotate(-6deg)";
+
+      for (let r = 0; r < rows; r++) {
+        const row = document.createElement("div");
+        row.className = "row " + tones[r % tones.length];
+        row.style.transform = "translateX(" + (-(r % 2) * phraseW * 0.5) + "px)";
+        for (let c = 0; c < count; c++) {
+          const item = document.createElement("span");
+          item.textContent = PHRASE;
+          item.style.fontSize = fontSize + "px";
+          item.style.marginRight = gap + "px";
+          row.appendChild(item);
+        }
+        frag.appendChild(row);
+      }
+
+      sheet.replaceChildren(frag);
+    }
+
+    layout();
+    window.addEventListener("resize", layout);
+  </script>
+</body>
+</html>
